@@ -119,7 +119,7 @@ impl StrExt for &str {
 /// Get input for the given day using API key. Caches results. Panics on
 /// basically any issue.
 pub fn fetch_input(year: usize, day: usize) -> PathBuf {
-    let input_dir = env::var("AOC_INPUT_DIR").unwrap();
+    let input_dir = env::var("AOC_INPUT_DIR").expect("AOC_INPUT_DIR to be set");
     let save_path = format!("{input_dir}/{year}/day{day}").into();
 
     if fs::exists(&save_path).unwrap() {
