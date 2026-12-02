@@ -8,8 +8,8 @@ fn main() {
     let mut counts = HashMap::<usize, usize>::new();
 
     for line in &input {
-        let kv = counts.entry(line.trim().parse().unwrap()).or_default();
-        *kv += 1;
+        let id = line.trim().parse().unwrap();
+        *counts.entry(id).or_default() += 1;
     }
 
     let mut pairs = counts.iter().collect_vec();
@@ -20,12 +20,4 @@ fn main() {
 
     let part2: usize = pairs.iter().take(3).map(|kv| kv.0).product();
     println!("part2 = {part2}");
-}
-
-#[cfg(test)]
-mod test {
-    use aoc::lines_from_str;
-
-    #[test]
-    fn test_parse() {}
 }
