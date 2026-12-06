@@ -5,7 +5,7 @@ use std::{
 
 use crate::two::Point;
 
-use super::{pt, IPoint};
+use super::{IPoint, pt};
 
 /// A dense 2D field of cells. Has methods to get and mutate cells as if it was
 /// bounded, or an infinite toriodal surface. Allows getting neighbors for
@@ -65,6 +65,17 @@ impl<T: Clone> DenseField<T> {
         for oldy in 0..old.height {
             for oldx in 0..old.width {
                 *self.get_mut(pt(old.height - oldy - 1, oldx)) = old.get(pt(oldx, oldy)).clone();
+            }
+        }
+    }
+
+    pub fn transpose(&mut self) {
+        let old = self.clone();
+        mem::swap(&mut self.width, &mut self.height);
+
+        for x in 0..self.height {
+            for y in 0..self.width {
+                *self.get_mut(pt(x, y)) = old.get(pt(y, x)).clone();
             }
         }
     }
@@ -292,7 +303,7 @@ impl Iterator for PointsIter {
 
 #[cfg(test)]
 mod test {
-    use crate::two::{pt, DenseField};
+    use crate::two::{DenseField, pt};
     use std::{collections::HashSet, mem};
 
     #[test]
